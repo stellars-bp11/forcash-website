@@ -1,3 +1,9 @@
+import { app, auth, db, analyticsReady } from "./firebase.js";
+
+// Firebase service instances are shared here for the authentication and database features.
+// These imports intentionally initialize the services without making database requests yet.
+console.info("FORCASH services ready:", { projectId: app.options.projectId, auth, db });
+
 // PAGE NAVIGATION
 const navButtons = document.querySelectorAll("[data-view]");
 const views = document.querySelectorAll(".view");
