@@ -1,0 +1,1755 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#239B62">
+<meta name="description" content="FORECAST helps you understand your financial health, prepare for investing, and grow your money with direction.">
+<title>FORECAST — Invest with Direction</title>
+
+<style>
+:root {
+  --green: #239B62;
+  --green-dark: #176B45;
+  --green-light: #E4F5E9;
+  --yellow: #FFCD38;
+  --cream: #F5F9F1;
+  --white: #FFFFFF;
+  --ink: #193D2C;
+  --muted: #829187;
+  --border: #E7EEE6;
+  --red: #E87864;
+  --shadow: 0 8px 25px rgba(28, 83, 51, .07);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 245px;
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 27px 17px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  margin: 0 7px 42px;
+}
+
+.logo-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  background: var(--green);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 1000;
+  font-size: 25px;
+  box-shadow: 0 4px 0 var(--green-dark);
+}
+
+.logo-name {
+  font-weight: 1000;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--green-dark);
+}
+
+.logo-sub {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .4px;
+}
+
+.nav-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 900;
+  color: #AAB6AC;
+  padding: 0 12px;
+  margin: 12px 0 12px;
+}
+
+.nav-list {
+  display: grid;
+  gap: 7px;
+}
+
+.nav-btn {
+  border: 0;
+  background: transparent;
+  color: #73847A;
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.nav-btn:hover {
+  background: var(--cream);
+  color: var(--green);
+  transform: translateX(2px);
+}
+
+.nav-btn.active {
+  background: var(--green-light);
+  color: var(--green-dark);
+  box-shadow: inset 3px 0 var(--green);
+}
+
+.nav-icon {
+  font-size: 19px;
+  width: 23px;
+  text-align: center;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.help-card {
+  background: #FFF6D9;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 2px 18px;
+}
+
+.help-card .mascot {
+  font-size: 28px;
+}
+
+.help-card strong {
+  display: block;
+  font-size: 13px;
+  margin: 7px 0 4px;
+}
+
+.help-card p {
+  font-size: 11px;
+  color: #887541;
+  line-height: 1.6;
+}
+
+/* MAIN */
+.main {
+  margin-left: 245px;
+  width: calc(100% - 245px);
+  padding: 28px 36px 55px;
+  max-width: 1800px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-avatar {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: var(--yellow);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.profile-name {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.profile-type {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.view {
+  display: none;
+  animation: appear .3s ease;
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-heading {
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 1000;
+  letter-spacing: 1.4px;
+  margin-bottom: 7px;
+}
+
+h1 {
+  font-size: clamp(25px, 3vw, 34px);
+  letter-spacing: -1.3px;
+  line-height: 1.2;
+}
+
+.page-description {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--green);
+  border-radius: 22px;
+  min-height: 215px;
+  padding: 30px 35px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 7px 0 var(--green-dark);
+  margin-bottom: 26px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  right: 105px;
+  top: -105px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(255,255,255,.17);
+  border-radius: 30px;
+  padding: 6px 11px;
+  font-size: 10px;
+  font-weight: 900;
+  margin-bottom: 13px;
+}
+
+.hero h1 {
+  font-size: clamp(26px, 3.2vw, 39px);
+  max-width: 480px;
+  line-height: 1.15;
+}
+
+.hero p {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #E1F6E8;
+  max-width: 420px;
+}
+
+.hero-illustration {
+  background: var(--yellow);
+  width: 140px;
+  height: 140px;
+  border-radius: 42% 58% 52% 48%;
+  display: grid;
+  place-items: center;
+  font-size: 75px;
+  flex-shrink: 0;
+  margin-right: 45px;
+  transform: rotate(7deg);
+  box-shadow: 0 8px 0 rgba(0,0,0,.1);
+  z-index: 1;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(7deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+
+.btn {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 1000;
+  transition: .2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(.97);
+}
+
+.btn-yellow {
+  background: var(--yellow);
+  color: #453600;
+  margin-top: 19px;
+  box-shadow: 0 4px 0 #D7A91C;
+}
+
+.btn-green {
+  color: white;
+  background: var(--green);
+  box-shadow: 0 4px 0 var(--green-dark);
+}
+
+.btn-light {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.btn-white {
+  background: white;
+  color: var(--green-dark);
+  margin-top: 18px;
+}
+
+/* CARDS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 23px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 21px;
+  box-shadow: var(--shadow);
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.stat-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.icon-green { background: var(--green-light); }
+.icon-yellow { background: #FFF5D4; }
+.icon-red { background: #FFEAE5; }
+
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.stat-number {
+  font-size: 20px;
+  font-weight: 1000;
+  letter-spacing: -.5px;
+  margin: 4px 0;
+}
+
+.stat-note {
+  font-size: 10px;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 19px;
+}
+
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.card-title h3 {
+  font-size: 14px;
+  font-weight: 1000;
+}
+
+.card-title span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.readiness-layout {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.donut {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: conic-gradient(var(--green) 0 78%, #EAF0E9 78% 100%);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.donut-inner {
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: white;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.donut-inner strong {
+  font-size: 28px;
+}
+
+.donut-inner small {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.readiness-copy h2 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.readiness-copy p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.progress-line {
+  height: 10px;
+  background: #EAF0E9;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 11px 0 5px;
+}
+
+.progress-line span {
+  display: block;
+  height: 100%;
+  width: 65%;
+  background: var(--green);
+  border-radius: 20px;
+}
+
+.budget-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin: 15px 0 6px;
+}
+
+.budget-row strong {
+  font-weight: 900;
+}
+
+.budget-caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.goal-item {
+  margin-bottom: 18px;
+}
+
+.goal-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 900;
+  margin-bottom: 9px;
+}
+
+.goal-top span:last-child {
+  color: var(--green);
+}
+
+.goal-bar {
+  background: #EAF0E9;
+  height: 9px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.goal-bar span {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  border-radius: 20px;
+}
+
+.activity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.activity:last-child {
+  border: 0;
+}
+
+.activity-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.activity-info {
+  flex: 1;
+}
+
+.activity-info strong {
+  display: block;
+  font-size: 11px;
+}
+
+.activity-info small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.activity-amount {
+  font-weight: 1000;
+  font-size: 11px;
+}
+
+.green-text { color: var(--green); }
+
+/* FORMS */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.form-field input {
+  width: 100%;
+  padding: 13px;
+  background: #F8FAF7;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.form-field input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-light);
+}
+
+.result-box {
+  background: var(--green-light);
+  padding: 20px;
+  border-radius: 14px;
+  margin-top: 20px;
+  display: none;
+}
+
+.result-box.show {
+  display: block;
+  animation: appear .3s ease;
+}
+
+.result-box h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.result-box p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* GOALS */
+.goal-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.goal-form input {
+  flex: 1;
+  min-width: 120px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px;
+  background: #F8FAF7;
+  outline: none;
+}
+
+.dynamic-goals {
+  display: grid;
+  gap: 12px;
+}
+
+.goal-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.goal-card-emoji {
+  background: #FFF5D4;
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.goal-card-info {
+  flex: 1;
+}
+
+.goal-card-info strong {
+  font-size: 12px;
+}
+
+.goal-card-info small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* RISK */
+.risk-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin: 18px 0;
+}
+
+.risk-option {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 15px;
+  padding: 20px 12px;
+  text-align: center;
+  transition: .2s;
+}
+
+.risk-option:hover,
+.risk-option.selected {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+
+.risk-option .emoji {
+  font-size: 30px;
+}
+
+.risk-option strong {
+  display: block;
+  font-size: 13px;
+  margin: 9px 0 5px;
+}
+
+.risk-option small {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.risk-result {
+  margin-top: 15px;
+  padding: 18px;
+  background: #FFF6D9;
+  border-radius: 14px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* COMPANY ANALYSIS */
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 15px 0;
+}
+
+.company-card {
+  background: var(--cream);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.company-card h3 {
+  font-size: 15px;
+}
+
+.company-card small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+}
+
+.metric-row:last-child {
+  border-bottom: 0;
+}
+
+.translator {
+  background: #F4F8F2;
+  padding: 19px;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+.translator p {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+.alert-item {
+  display: flex;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #FFF5D4;
+  margin-bottom: 11px;
+}
+
+.alert-item.danger {
+  background: #FFEAE5;
+}
+
+.alert-item strong {
+  font-size: 12px;
+}
+
+.alert-item p {
+  font-size: 10px;
+  color: #777;
+  line-height: 1.6;
+  margin-top: 4px;
+}
+
+/* PRICING */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.price-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.price-card.featured {
+  border-color: var(--green);
+  box-shadow: var(--shadow);
+}
+
+.price {
+  font-size: 29px;
+  font-weight: 1000;
+  color: var(--green);
+  margin: 17px 0;
+}
+
+.price small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.price-card ul {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.price-card li {
+  font-size: 12px;
+  display: flex;
+  gap: 9px;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 75px;
+    padding: 20px 9px;
+  }
+
+  .logo {
+    justify-content: center;
+    margin: 0 0 35px;
+  }
+
+  .logo-name, .logo-sub, .nav-label,
+  .nav-btn span:not(.nav-icon),
+  .help-card, .sidebar-bottom .nav-btn span:not(.nav-icon) {
+    display: none;
+  }
+
+  .nav-btn {
+    justify-content: center;
+    padding: 13px 5px;
+  }
+
+  .main {
+    margin-left: 75px;
+    width: calc(100% - 75px);
+    padding: 23px;
+  }
+
+  .hero-illustration {
+    margin-right: 5px;
+    width: 105px;
+    height: 105px;
+    font-size: 55px;
+  }
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: 17px 13px 40px;
+  }
+
+  .topbar {
+    margin-bottom: 23px;
+  }
+
+  .stats-grid, .content-grid,
+  .form-grid, .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 24px 20px;
+    min-height: 190px;
+  }
+
+  .hero-illustration {
+    position: absolute;
+    right: -20px;
+    bottom: -15px;
+    opacity: .22;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .readiness-layout {
+    flex-wrap: wrap;
+  }
+
+  .risk-options {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .stat-number {
+    font-size: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+  <a class="logo" href="#" data-go="overview">
+    <div class="logo-icon">F</div>
+    <div>
+      <div class="logo-name">FORECAST</div>
+      <div class="logo-sub">YOUR FINANCIAL COMPASS</div>
+    </div>
+  </a>
+
+  <div class="nav-label">WORKSPACE</div>
+
+  <nav class="nav-list">
+    <button class="nav-btn active" data-view="overview">
+      <span class="nav-icon">🏡</span><span>Overview</span>
+    </button>
+    <button class="nav-btn" data-view="checkup">
+      <span class="nav-icon">💚</span><span>Financial Checkup</span>
+    </button>
+    <button class="nav-btn" data-view="goals">
+      <span class="nav-icon">🎯</span><span>My Goals</span>
+    </button>
+    <button class="nav-btn" data-view="ready">
+      <span class="nav-icon">🚀</span><span>Ready to Invest</span>
+    </button>
+    <button class="nav-btn" data-view="risk">
+      <span class="nav-icon">🛡️</span><span>Risk Match</span>
+    </button>
+    <button class="nav-btn" data-view="company">
+      <span class="nav-icon">📊</span><span>Company Lab</span>
+    </button>
+  </nav>
+
+  <div class="nav-label">DISCOVER</div>
+
+  <nav class="nav-list">
+    <button class="nav-btn" data-view="pricing">
+      <span class="nav-icon">⭐</span><span>Membership</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="help-card">
+      <div class="mascot">🪙</div>
+      <strong>Little steps, big goals!</strong>
+      <p>Learn about your money one step at a time.</p>
+    </div>
+    <button class="nav-btn" data-view="checkup">
+      <span class="nav-icon">⚙️</span><span>My Finance</span>
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<header class="topbar">
+  <div class="breadcrumb" id="breadcrumb">Workspace / Overview</div>
+  <div class="profile">
+    <div class="profile-avatar">🧑🏻</div>
+    <div>
+      <div class="profile-name">Welcome back!</div>
+      <div class="profile-type">FORECAST Basic Member</div>
+    </div>
+  </div>
+</header>
+
+<!-- OVERVIEW -->
+<section class="view active" id="view-overview">
+
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="hero-tag">✨ YOUR FINANCIAL JOURNEY STARTS HERE</span>
+      <h1>Make every rupiah move with purpose.</h1>
+      <p>Understand your money, prepare for your goals, and build your financial future with direction.</p>
+      <button class="btn btn-yellow" data-go="checkup">Start Financial Checkup →</button>
+    </div>
+    <div class="hero-illustration" aria-label="Friendly coin mascot">🪙</div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="card stat-card">
+      <div class="stat-icon icon-green">💰</div>
+      <div>
+        <div class="stat-label">Monthly Income</div>
+        <div class="stat-number">Rp5.500.000</div>
+        <div class="stat-note">Your income overview</div>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon icon-yellow">🛍️</div>
+      <div>
+        <div class="stat-label">Monthly Expenses</div>
+        <div class="stat-number">Rp3.000.000</div>
+        <div class="stat-note">Keep tracking!</div>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon icon-red">🏦</div>
+      <div>
+        <div class="stat-label">Emergency Fund</div>
+        <div class="stat-number">Rp7.000.000</div>
+        <div class="stat-note">Your safety cushion</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+
+    <div class="card">
+      <div class="card-title">
+        <h3>💚 Financial Health Score</h3>
+        <span>Demo result</span>
+      </div>
+      <div class="readiness-layout">
+        <div class="donut">
+          <div class="donut-inner">
+            <div>
+              <strong>78</strong>
+              <small>/ 100</small>
+            </div>
+          </div>
+        </div>
+        <div class="readiness-copy">
+          <h2>Great progress!</h2>
+          <p>Your financial habits are developing well. Keep building your safety net.</p>
+          <button class="btn btn-light" data-go="checkup" style="margin-top:12px">View details →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <h3>📈 Monthly Budget</h3>
+        <span>This month</span>
+      </div>
+
+      <div class="budget-row">
+        <span>Essential expenses</span><strong>Rp2.500.000</strong>
+      </div>
+      <div class="progress-line"><span style="width:60%"></span></div>
+      <div class="budget-caption"><span>60% of income</span><span>Rp5.500.000 income</span></div>
+
+      <div class="budget-row">
+        <span>Commitments</span><strong>Rp500.000</strong>
+      </div>
+      <div class="progress-line"><span style="width:30%;background:var(--yellow)"></span></div>
+      <div class="budget-caption"><span>Remaining allocation</span><span>Rp2.500.000</span></div>
+    </div>
+
+  </div>
+
+  <div class="content-grid">
+
+    <div class="card">
+      <div class="card-title">
+        <h3>🎯 Your Financial Goals</h3>
+        <button class="btn btn-light" data-go="goals">See all →</button>
+      </div>
+
+      <div class="goal-item">
+        <div class="goal-top"><span>✈️ Dream Vacation</span><span>65%</span></div>
+        <div class="goal-bar"><span style="width:65%"></span></div>
+      </div>
+
+      <div class="goal-item">
+        <div class="goal-top"><span>💻 New Laptop</span><span>40%</span></div>
+        <div class="goal-bar"><span style="width:40%"></span></div>
+      </div>
+
+      <div class="goal-item">
+        <div class="goal-top"><span>🛡️ Emergency Fund</span><span>80%</span></div>
+        <div class="goal-bar"><span style="width:80%"></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <h3>✨ Recent Activity</h3>
+        <span>Sample data</span>
+      </div>
+
+      <div class="activity">
+        <div class="activity-icon">💵</div>
+        <div class="activity-info">
+          <strong>Monthly Income</strong><small>Salary / Allowance</small>
+        </div>
+        <div class="activity-amount green-text">+Rp5.5M</div>
+      </div>
+
+      <div class="activity">
+        <div class="activity-icon">🛒</div>
+        <div class="activity-info">
+          <strong>Daily Expenses</strong><small>Personal needs</small>
+        </div>
+        <div class="activity-amount">-Rp1.2M</div>
+      </div>
+
+      <div class="activity">
+        <div class="activity-icon">🏦</div>
+        <div class="activity-info">
+          <strong>Monthly Savings</strong><small>Personal savings</small>
+        </div>
+        <div class="activity-amount green-text">+Rp1M</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FINANCIAL CHECKUP -->
+<section class="view" id="view-checkup">
+  <div class="page-heading">
+    <div class="eyebrow">💚 KNOW YOUR MONEY</div>
+    <h1>Financial Checkup</h1>
+    <p class="page-description">Let's understand your financial condition before making your next move.</p>
+  </div>
+
+  <div class="content-grid">
+    <div class="card">
+      <div class="card-title">
+        <h3>📝 Your Financial Information</h3>
+        <span>Monthly figures (IDR)</span>
+      </div>
+
+      <form id="checkupForm">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="income">Monthly Income (Rp)</label>
+            <input id="income" type="number" min="0" value="5500000" required>
+          </div>
+          <div class="form-field">
+            <label for="essential">Essential Expenses (Rp)</label>
+            <input id="essential" type="number" min="0" value="2500000" required>
+          </div>
+          <div class="form-field">
+            <label for="commitment">Monthly Commitments (Rp)</label>
+            <input id="commitment" type="number" min="0" value="500000" required>
+          </div>
+          <div class="form-field">
+            <label for="savings">Monthly Planned Savings (Rp)</label>
+            <input id="savings" type="number" min="0" value="1000000" required>
+          </div>
+          <div class="form-field">
+            <label for="emergency">Current Emergency Fund (Rp)</label>
+            <input id="emergency" type="number" min="0" value="7000000" required>
+          </div>
+        </div>
+
+        <button class="btn btn-green" type="submit">Calculate My Financial Health →</button>
+      </form>
+
+      <div class="result-box" id="checkupResult" aria-live="polite">
+        <h3 id="resultTitle">Your result</h3>
+        <p id="resultText"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <h3>🧭 What We Analyze</h3>
+      </div>
+
+      <div class="activity">
+        <div class="activity-icon">💵</div>
+        <div class="activity-info">
+          <strong>Income</strong>
+          <small>Understand how much money comes in.</small>
+        </div>
+      </div>
+
+      <div class="activity">
+        <div class="activity-icon">🛍️</div>
+        <div class="activity-info">
+          <strong>Expenses</strong>
+          <small>Track essential and flexible spending.</small>
+        </div>
+      </div>
+
+      <div class="activity">
+        <div class="activity-icon">📅</div>
+        <div class="activity-info">
+          <strong>Financial Commitments</strong>
+          <small>Account for upcoming obligations.</small>
+        </div>
+      </div>
+
+      <div class="activity">
+        <div class="activity-icon">🛡️</div>
+        <div class="activity-info">
+          <strong>Emergency Fund</strong>
+          <small>Check your available financial buffer.</small>
+        </div>
+      </div>
+
+      <div class="translator">
+        <strong>💡 Why does this matter?</strong>
+        <p>A high bank balance does not automatically mean you can afford to invest. Your upcoming expenses and financial reserves matter too.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section class="view" id="view-goals">
+  <div class="page-heading">
+    <div class="eyebrow">🎯 PLAN YOUR FUTURE</div>
+    <h1>Investment & Savings Goals</h1>
+    <p class="page-description">Big dreams start with small, consistent steps. Give your money a destination.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><h3>➕ Create a New Goal</h3></div>
+    <form class="goal-form" id="goalForm">
+      <input id="goalName" type="text" placeholder="What are you saving for?" required>
+      <input id="goalTarget" type="number" min="1" placeholder="Target amount (Rp)" required>
+      <button class="btn btn-green" type="submit">Add Goal +</button>
+    </form>
+  </div>
+
+  <div style="height:16px"></div>
+
+  <div class="dynamic-goals" id="dynamicGoals">
+    <div class="card goal-card">
+      <div class="goal-card-emoji">✈️</div>
+      <div class="goal-card-info">
+        <strong>Dream Vacation</strong>
+        <small>Rp6.500.000 saved of Rp10.000.000</small>
+        <div class="progress-line"><span style="width:65%"></span></div>
+      </div>
+      <strong class="green-text">65%</strong>
+    </div>
+
+    <div class="card goal-card">
+      <div class="goal-card-emoji">💻</div>
+      <div class="goal-card-info">
+        <strong>New Laptop</strong>
+        <small>Rp4.000.000 saved of Rp10.000.000</small>
+        <div class="progress-line"><span style="width:40%"></span></div>
+      </div>
+      <strong class="green-text">40%</strong>
+    </div>
+
+    <div class="card goal-card">
+      <div class="goal-card-emoji">🛡️</div>
+      <div class="goal-card-info">
+        <strong>Emergency Fund</strong>
+        <small>Rp7.000.000 saved of Rp9.000.000</small>
+        <div class="progress-line"><span style="width:78%"></span></div>
+      </div>
+      <strong class="green-text">78%</strong>
+    </div>
+  </div>
+</section>
+
+<!-- READY TO INVEST -->
+<section class="view" id="view-ready">
+  <div class="page-heading">
+    <div class="eyebrow">🚀 YOUR NEXT FINANCIAL STEP</div>
+    <h1>Ready to Invest?</h1>
+    <p class="page-description">Before choosing an investment, understand how much room your finances actually have.</p>
+  </div>
+
+  <div class="content-grid">
+    <div class="card">
+      <div class="card-title"><h3>🧭 Financial Readiness</h3></div>
+      <div class="readiness-layout">
+        <div class="donut">
+          <div class="donut-inner">
+            <div><strong id="readyScore">78</strong><small>/ 100</small></div>
+          </div>
+        </div>
+        <div class="readiness-copy">
+          <h2 id="readyHeadline">Let's check your readiness!</h2>
+          <p id="readyDescription">Your personal readiness indicator will be based on your latest financial checkup.</p>
+          <button class="btn btn-green" data-go="checkup" style="margin-top:12px">Update Checkup</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><h3>🔍 Before You Invest</h3></div>
+      <div class="activity"><div class="activity-icon">✅</div><div class="activity-info"><strong>Understand your cash flow</strong><small>Make sure essential expenses are covered.</small></div></div>
+      <div class="activity"><div class="activity-icon">✅</div><div class="activity-info"><strong>Prepare your safety net</strong><small>Build an emergency fund.</small></div></div>
+      <div class="activity"><div class="activity-icon">✅</div><div class="activity-info"><strong>Set a clear objective</strong><small>Know why and when you need the money.</small></div></div>
+      <div class="activity"><div class="activity-icon">✅</div><div class="activity-info"><strong>Understand potential risks</strong><small>Learn about possible losses and liquidity.</small></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💡 Remember</h3>
+    <p class="page-description">FORECAST helps you understand your financial capacity. A readiness indicator is not an investment recommendation or a guarantee that an investment is suitable for you.</p>
+  </div>
+</section>
+
+<!-- RISK MATCH -->
+<section class="view" id="view-risk">
+  <div class="page-heading">
+    <div class="eyebrow">🛡️ KNOW YOUR COMFORT ZONE</div>
+    <h1>Risk Match</h1>
+    <p class="page-description">Discover how different levels of investment risk relate to your goals and time horizon.</p>
+  </div>
+
+  <div class="card">
+    <h3>What best describes your approach to investment risk?</h3>
+
+    <div class="risk-options">
+      <button class="risk-option selected" data-risk="conservative">
+        <div class="emoji">🌱</div>
+        <strong>Conservative</strong>
+        <small>I prefer more stability and lower volatility.</small>
+      </button>
+
+      <button class="risk-option" data-risk="moderate">
+        <div class="emoji">🌳</div>
+        <strong>Moderate</strong>
+        <small>I accept some fluctuations for potential growth.</small>
+      </button>
+
+      <button class="risk-option" data-risk="aggressive">
+        <div class="emoji">🚀</div>
+        <strong>Aggressive</strong>
+        <small>I can tolerate greater market fluctuations.</small>
+      </button>
+    </div>
+
+    <div class="risk-result" id="riskResult" aria-live="polite">
+      <strong>🌱 Conservative profile</strong><br>
+      You may feel more comfortable learning about options that emphasize stability and liquidity. Remember that all investments carry risks.
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Factors to Consider</h3>
+    <div class="stats-grid" style="margin-top:15px;margin-bottom:0">
+      <div><div class="stat-label">TIME HORIZON</div><p class="page-description">When will you need the money?</p></div>
+      <div><div class="stat-label">LIQUIDITY</div><p class="page-description">How easily can the asset be converted to cash?</p></div>
+      <div><div class="stat-label">COSTS</div><p class="page-description">What fees and expenses apply?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY ANALYSIS -->
+<section class="view" id="view-company">
+  <div class="page-heading">
+    <div class="eyebrow">📊 UNDERSTAND THE BUSINESS</div>
+    <h1>Company Lab</h1>
+    <p class="page-description">Understand company performance and financial health without getting lost in accounting terms.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <h3>🏢 Company Comparison</h3>
+      <span>Illustrative sample data</span>
+    </div>
+
+    <div class="comparison">
+      <div class="company-card">
+        <h3>Company A</h3>
+        <small>Illustrative profile</small>
+      </div>
+      <div class="company-card">
+        <h3>Company B</h3>
+        <small>Illustrative profile</small>
+      </div>
+    </div>
+
+    <div class="metric-row"><strong>Revenue Growth</strong><span>8.4% / 6.1%</span></div>
+    <div class="metric-row"><strong>Net Profit Margin</strong><span>24% / 19%</span></div>
+    <div class="metric-row"><strong>Current Ratio</strong><span>1.8 / 1.5</span></div>
+    <div class="metric-row"><strong>Debt to Equity Ratio</strong><span>0.7 / 1.0</span></div>
+
+    <p class="page-description">All figures above are fictional demonstration values, not actual financial statements or current market data.</p>
+  </div>
+
+  <div class="content-grid" style="margin-top:18px">
+    <div class="card">
+      <div class="card-title"><h3>🤖 AI Financial Translator</h3></div>
+      <div class="translator">
+        <strong>Accounting language:</strong>
+        <p>Revenue increased, but net income decreased.</p>
+      </div>
+      <div class="translator" style="background:var(--green-light)">
+        <strong>In everyday language:</strong>
+        <p>The company earned more money from sales, but its final profit became smaller. Its costs may have increased faster than its revenue.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><h3>🚨 Risk Alert</h3></div>
+
+      <div class="alert-item danger">
+        <span>📉</span>
+        <div>
+          <strong>Declining Net Income</strong>
+          <p>A decline in net income may indicate pressure on profitability.</p>
+        </div>
+      </div>
+
+      <div class="alert-item">
+        <span>💳</span>
+        <div>
+          <strong>Increasing Debt</strong>
+          <p>Higher debt may increase financial obligations and risk.</p>
+        </div>
+      </div>
+
+      <p class="page-description">Alerts are educational indicators. They do not determine whether a company is good or bad.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📚 Financial Performance</h3>
+    <div class="metric-row"><strong>Revenue</strong><span>Company sales and operating income</span></div>
+    <div class="metric-row"><strong>Net Income</strong><span>Profit after expenses and taxes</span></div>
+    <div class="metric-row"><strong>Operating Profit</strong><span>Profit from core business activities</span></div>
+    <div class="metric-row"><strong>ROE / ROA</strong><span>Returns generated from equity and assets</span></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="view" id="view-pricing">
+  <div class="page-heading">
+    <div class="eyebrow">⭐ GROW AT YOUR OWN PACE</div>
+    <h1>Choose Your Journey</h1>
+    <p class="page-description">Start with the essentials. Unlock more tools when you're ready.</p>
+  </div>
+
+  <div class="pricing-grid">
+
+    <div class="price-card">
+      <div class="eyebrow">STARTER</div>
+      <h2>FORECAST Basic</h2>
+      <div class="price">Free</div>
+      <p class="page-description">Understand your financial fundamentals.</p>
+      <ul>
+        <li>✅ Basic financial ratio analysis</li>
+        <li>✅ Financial report summaries</li>
+        <li>✅ Financial Academy</li>
+        <li>✅ Single company analysis</li>
+      </ul>
+      <button class="btn btn-light" style="width:100%">Current Plan</button>
+    </div>
+
+    <div class="price-card featured">
+      <div class="eyebrow">✨ LEVEL UP</div>
+      <h2>FORECAST Plus</h2>
+      <div class="price">Rp19.900<small>/month</small></div>
+      <p class="page-description">Explore more detailed financial insights.</p>
+      <ul>
+        <li>✅ Multi-year financial analysis</li>
+        <li>✅ Company comparison</li>
+        <li>✅ AI Financial Translator</li>
+        <li>✅ Advanced Risk Alerts</li>
+        <li>✅ Financial Watchlist</li>
+      </ul>
+      <button class="btn btn-green" style="width:100%" onclick="alert('Membership upgrade is a demonstration only.')">Explore Plus →</button>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>FORECAST</strong> — Don't Just Invest. Invest with Direction.<br>
+  Financial education and planning demonstration. Not personalized investment advice.<br>
+  © 2026 FORECAST. All rights reserved.
+</footer>
+
+</main>
+</div>
+
+<script>
+// PAGE NAVIGATION
+const navButtons = document.querySelectorAll("[data-view]");
+const views = document.querySelectorAll(".view");
+const breadcrumb = document.getElementById("breadcrumb");
+
+const pageNames = {
+  overview: "Overview",
+  checkup: "Financial Checkup",
+  goals: "My Goals",
+  ready: "Ready to Invest",
+  risk: "Risk Match",
+  company: "Company Lab",
+  pricing: "Membership"
+};
+
+function navigate(viewName) {
+  views.forEach(view => {
+    view.classList.toggle("active", view.id === "view-" + viewName);
+  });
+
+  navButtons.forEach(button => {
+    button.classList.toggle("active", button.dataset.view === viewName);
+  });
+
+  breadcrumb.textContent = "Workspace / " + pageNames[viewName];
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+navButtons.forEach(button => {
+  button.addEventListener("click", () => navigate(button.dataset.view));
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => navigate(button.dataset.go));
+});
+
+// FINANCIAL CHECKUP CALCULATOR
+const checkupForm = document.getElementById("checkupForm");
+
+checkupForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const income = Number(document.getElementById("income").value);
+  const essential = Number(document.getElementById("essential").value);
+  const commitment = Number(document.getElementById("commitment").value);
+  const savings = Number(document.getElementById("savings").value);
+  const emergency = Number(document.getElementById("emergency").value);
+
+  const result = document.getElementById("checkupResult");
+  const title = document.getElementById("resultTitle");
+  const text = document.getElementById("resultText");
+
+  if ([income, essential, commitment, savings, emergency].some(x => x < 0) ||
+      income <= 0 || essential + commitment + savings > income) {
+    result.classList.add("show");
+    title.textContent = "Let's review your numbers! 📝";
+    text.textContent = "Your expenses, commitments, and planned savings exceed your stated income, or one of your entries is invalid. Review the information before calculating.";
+    return;
+  }
+
+  const available = income - essential - commitment;
+  const emergencyMonths = emergency / Math.max(essential + commitment, 1);
+  const savingsRate = savings / income;
+
+  const emergencyScore = Math.min(emergencyMonths / 3, 1) * 50;
+  const surplusScore = Math.min(available / income, 0.5) * 70;
+  const savingScore = Math.min(savingsRate / 0.2, 1) * 30;
+  const score = Math.round(Math.min(100, emergencyScore + surplusScore + savingScore));
+
+  const money = value => "Rp" + Math.round(value).toLocaleString("id-ID");
+
+  let headline;
+  let message;
+
+  if (emergencyMonths >= 3 && available > savings) {
+    headline = "You're building a strong foundation! 🌱";
+    message = "Your emergency fund covers about " +
+      emergencyMonths.toFixed(1) + " months of essential expenses and commitments. " +
+      "Your estimated monthly room after essential expenses and commitments is " +
+      money(available) + ".";
+  } else {
+    headline = "Let's strengthen your safety net! 💚";
+    message = "Your emergency fund currently covers about " +
+      emergencyMonths.toFixed(1) + " months of essential expenses and commitments. " +
+      "Your estimated monthly room after essential expenses and commitments is " +
+      money(available) + ". Consider your upcoming needs before setting aside money for investing.";
+  }
+
+  title.textContent = headline;
+  text.textContent = message +
+    " This is an educational calculation based only on your entries, not a personalized investment recommendation.";
+
+  result.classList.add("show");
+
+  // Update readiness page
+  document.getElementById("readyScore").textContent = score;
+  document.getElementById("readyHeadline").textContent =
+    score >= 75 ? "Good financial progress!" :
+    score >= 50 ? "Keep building your foundation!" :
+    "Let's take it step by step!";
+
+  document.getElementById("readyDescription").textContent =
+    "Your illustrative readiness indicator is " + score +
+    "/100. Review your expenses, emergency reserves, and goals before making investment decisions.";
+
+  const donut = document.querySelector("#view-ready .donut");
+  donut.style.background =
+    `conic-gradient(var(--green) 0 ${score}%, #EAF0E9 ${score}% 100%)`;
+});
+
+// GOAL CREATION
+const goalForm = document.getElementById("goalForm");
+
+goalForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("goalName").value.trim();
+  const target = Number(document.getElementById("goalTarget").value);
+
+  if (!name || !Number.isFinite(target) || target <= 0) {
+    alert("Please enter a valid goal and target amount.");
+    return;
+  }
+
+  const card = document.createElement("div");
+  card.className = "card goal-card";
+
+  const emoji = document.createElement("div");
+  emoji.className = "goal-card-emoji";
+  emoji.textContent = "🎯";
+
+  const info = document.createElement("div");
+  info.className = "goal-card-info";
+
+  const heading = document.createElement("strong");
+  heading.textContent = name;
+
+  const description = document.createElement("small");
+  description.textContent =
+    "Rp0 saved of Rp" + target.toLocaleString("id-ID");
+
+  const progress = document.createElement("div");
+  progress.className = "progress-line";
+
+  const fill = document.createElement("span");
+  fill.style.width = "0%";
+  progress.appendChild(fill);
+
+  info.append(heading, description, progress);
+
+  const percentage = document.createElement("strong");
+  percentage.className = "green-text";
+  percentage.textContent = "0%";
+
+  card.append(emoji, info, percentage);
+  document.getElementById("dynamicGoals").appendChild(card);
+
+  goalForm.reset();
+});
+
+// RISK MATCH
+const riskOptions = document.querySelectorAll("[data-risk]");
+const riskResult = document.getElementById("riskResult");
+
+const riskDescriptions = {
+  conservative: {
+    title: "🌱 Conservative profile",
+    text: "You may feel more comfortable learning about options that emphasize stability and liquidity. Remember that all investments carry risks."
+  },
+  moderate: {
+    title: "🌳 Moderate profile",
+    text: "You may be comfortable exploring a balance between stability and potential growth. Consider how market fluctuations fit your goals and time horizon."
+  },
+  aggressive: {
+    title: "🚀 Aggressive profile",
+    text: "You may be more comfortable with significant market fluctuations in pursuit of long-term growth. Understand that larger potential returns can also involve larger losses."
+  }
+};
+
+riskOptions.forEach(button => {
+  button.addEventListener("click", () => {
+    riskOptions.forEach(option => option.classList.remove("selected"));
+    button.classList.add("selected");
+
+    const result = riskDescriptions[button.dataset.risk];
+    riskResult.innerHTML =
+      "<strong>" + result.title + "</strong><br>" + result.text;
+  });
+});
+
+// DYNAMIC DATE
+document.getElementById("breadcrumb").textContent =
+  "Workspace / Overview";
+
+</script>
+</body>
+</html>
