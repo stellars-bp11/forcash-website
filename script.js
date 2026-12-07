@@ -191,3 +191,257 @@ riskOptions.forEach(button => {
 // DYNAMIC DATE
 document.getElementById("breadcrumb").textContent =
   "Workspace / Overview";
+
+
+/* =========================================
+   FORCASH COMPANY LAB — TRADINGVIEW WIDGETS
+========================================= */
+const FORCASH_STOCKS = {
+  BBCA: {
+    name: "PT Bank Central Asia Tbk",
+    shortName: "Bank Central Asia",
+    symbol: "IDX:BBCA"
+  },
+  BBRI: {
+    name: "PT Bank Rakyat Indonesia (Persero) Tbk",
+    shortName: "Bank Rakyat Indonesia",
+    symbol: "IDX:BBRI"
+  },
+  BMRI: {
+    name: "PT Bank Mandiri (Persero) Tbk",
+    shortName: "Bank Mandiri",
+    symbol: "IDX:BMRI"
+  },
+  BBNI: {
+    name: "PT Bank Negara Indonesia (Persero) Tbk",
+    shortName: "Bank Negara Indonesia",
+    symbol: "IDX:BBNI"
+  },
+  TLKM: {
+    name: "PT Telkom Indonesia (Persero) Tbk",
+    shortName: "Telkom Indonesia",
+    symbol: "IDX:TLKM"
+  },
+  ASII: {
+    name: "PT Astra International Tbk",
+    shortName: "Astra International",
+    symbol: "IDX:ASII"
+  },
+  ICBP: {
+    name: "PT Indofood CBP Sukses Makmur Tbk",
+    shortName: "Indofood CBP",
+    symbol: "IDX:ICBP"
+  }
+};
+
+let forcashActiveTicker = "BBCA";
+let forcashCompanyLabInitialized = false;
+
+function mountForcashTradingViewWidget(containerId, widgetFile, config) {
+  const mount = document.getElementById(containerId);
+  if (!mount) return;
+
+  mount.replaceChildren();
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "tradingview-widget-container";
+
+  const widget = document.createElement("div");
+  widget.className = "tradingview-widget-container__widget";
+  wrapper.appendChild(widget);
+
+  const copyright = document.createElement("div");
+  copyright.className = "tradingview-widget-copyright";
+  const link = document.createElement("a");
+  link.href = "https://www.tradingview.com/";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Market data by TradingView";
+  copyright.appendChild(link);
+  wrapper.appendChild(copyright);
+
+  const script = document.createElement("script");
+  script.type = "text/javascript";
+  script.async = true;
+  script.src = "https://s3.tradingview.com/external-embedding/" + widgetFile;
+  script.textContent = JSON.stringify(config);
+  wrapper.appendChild(script);
+
+  mount.appendChild(wrapper);
+}
+
+function forcashBaseWidgetConfig(symbol) {
+  return {
+    symbol: symbol,
+    colorTheme: "light",
+    isTransparent: true,
+    locale: "en"
+  };
+}
+
+function loadForcashTickerTape() {
+  mountForcashTradingViewWidget("companyTickerTape", "embed-widget-ticker-tape.js", {
+    symbols: [
+      { proName: "IDX:BBCA", title: "BBCA" },
+      { proName: "IDX:BBRI", title: "BBRI" },
+      { proName: "IDX:BMRI", title: "BMRI" },
+      { proName: "IDX:BBNI", title: "BBNI" },
+      { proName: "IDX:TLKM", title: "TLKM" },
+      { proName: "IDX:ASII", title: "ASII" },
+      { proName: "IDX:ICBP", title: "ICBP" }
+    ],
+    showSymbolLogo: true,
+    isTransparent: true,
+    displayMode: "adaptive",
+    colorTheme: "light",
+    locale: "en"
+  });
+}
+
+function setForcashCompany(ticker) {
+  const stock = FORCASH_STOCKS[ticker];
+  if (!stock) {
+    const input = document.getElementById("companySearchInput");
+    if (input) {
+      input.setCustomValidity("Choose a supported IDX ticker from the suggestions.");
+      input.reportValidity();
+      input.setCustomValidity("");
+    }
+    return;
+  }
+
+  forcashActiveTicker = ticker;
+
+  const name = document.getElementById("companySelectedName");
+  const tickerLabel = document.getElementById("companySelectedTicker");
+  const input = document.getElementById("companySearchInput");
+  const tradingViewLink = document.getElementById("companyTradingViewLink");
+
+  if (name) name.textContent = stock.name;
+  if (tickerLabel) tickerLabel.textContent = stock.symbol + " · " + ticker;
+  if (input) input.value = ticker + " — " + stock.shortName;
+  if (tradingViewLink) {
+    tradingViewLink.href = "https://www.tradingview.com/symbols/" + stock.symbol.replace(":", "-") + "/";
+  }
+
+  document.querySelectorAll("[data-company-symbol]").forEach(button => {
+    button.classList.toggle("active", button.dataset.companySymbol === ticker);
+  });
+
+  // Live quote and interactive chart.
+  mountForcashTradingViewWidget("companyQuoteWidget", "embed-widget-symbol-info.js", {
+    ...forcashBaseWidgetConfig(stock.symbol),
+    width: "100%"
+  });
+
+  mountForcashTradingViewWidget("companyChartWidget", "embed-widget-advanced-chart.js", {
+    autosize: true,
+    symbol: stock.symbol,
+    interval: "D",
+    timezone: "Asia/Jakarta",
+    theme: "light",
+    style: "1",
+    locale: "en",
+    allow_symbol_change: true,
+    withdateranges: true,
+    hide_side_toolbar: false,
+    details: true,
+    hotlist: false,
+    calendar: false,
+    save_image: false,
+    support_host: "https://www.tradingview.com"
+  });
+
+  mountForcashTradingViewWidget("companyProfileWidget", "embed-widget-symbol-profile.js", {
+    ...forcashBaseWidgetConfig(stock.symbol),
+    width: "100%",
+    height: "100%"
+  });
+
+  mountForcashTradingViewWidget("companyFinancialWidget", "embed-widget-financials.js", {
+    ...forcashBaseWidgetConfig(stock.symbol),
+    displayMode: "adaptive",
+    width: "100%",
+    height: "500"
+  });
+}
+
+function setForcashComparison(tickerA, tickerB) {
+  const stockA = FORCASH_STOCKS[tickerA];
+  const stockB = FORCASH_STOCKS[tickerB];
+  if (!stockA || !stockB) return;
+
+  document.getElementById("compareTitleA").textContent =
+    tickerA + " · " + stockA.shortName;
+  document.getElementById("compareTitleB").textContent =
+    tickerB + " · " + stockB.shortName;
+
+  mountForcashTradingViewWidget("companyCompareQuoteA", "embed-widget-symbol-info.js", {
+    ...forcashBaseWidgetConfig(stockA.symbol),
+    width: "100%"
+  });
+  mountForcashTradingViewWidget("companyCompareQuoteB", "embed-widget-symbol-info.js", {
+    ...forcashBaseWidgetConfig(stockB.symbol),
+    width: "100%"
+  });
+
+  mountForcashTradingViewWidget("companyCompareFinancialA", "embed-widget-financials.js", {
+    ...forcashBaseWidgetConfig(stockA.symbol),
+    displayMode: "regular",
+    width: "100%",
+    height: "390"
+  });
+  mountForcashTradingViewWidget("companyCompareFinancialB", "embed-widget-financials.js", {
+    ...forcashBaseWidgetConfig(stockB.symbol),
+    displayMode: "regular",
+    width: "100%",
+    height: "390"
+  });
+}
+
+function initializeForcashCompanyLab() {
+  if (forcashCompanyLabInitialized) return;
+  forcashCompanyLabInitialized = true;
+
+  loadForcashTickerTape();
+  setForcashCompany(forcashActiveTicker);
+  setForcashComparison("BBCA", "BBRI");
+
+  const searchForm = document.getElementById("companySearchForm");
+  const searchInput = document.getElementById("companySearchInput");
+
+  if (searchForm && searchInput) {
+    searchForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const query = searchInput.value.trim().toUpperCase();
+      const ticker = query.match(/\b(BBCA|BBRI|BMRI|BBNI|TLKM|ASII|ICBP)\b/);
+      if (ticker) {
+        setForcashCompany(ticker[1]);
+      } else {
+        searchInput.setCustomValidity("Choose a supported IDX ticker: BBCA, BBRI, BMRI, BBNI, TLKM, ASII or ICBP.");
+        searchInput.reportValidity();
+        searchInput.setCustomValidity("");
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-company-symbol]").forEach(button => {
+    button.addEventListener("click", () => setForcashCompany(button.dataset.companySymbol));
+  });
+
+  const compareButton = document.getElementById("runCompanyComparison");
+  if (compareButton) {
+    compareButton.addEventListener("click", () => {
+      const tickerA = document.getElementById("compareCompanyA").value;
+      const tickerB = document.getElementById("compareCompanyB").value;
+      setForcashComparison(tickerA, tickerB);
+    });
+  }
+}
+
+// Initialize the external market widgets only when the user opens Company Lab.
+const originalForcashNavigate = navigate;
+navigate = function(viewName) {
+  originalForcashNavigate(viewName);
+  if (viewName === "company") initializeForcashCompanyLab();
+};
