@@ -417,48 +417,145 @@
 
 <!-- RISK MATCH -->
 <section class="view" id="view-risk">
-  <div class="page-heading">
+  <div class="page-heading risk-page-heading">
     <div class="eyebrow">🛡️ KNOW YOUR COMFORT ZONE</div>
-    <h1>Risk Match</h1>
-    <p class="page-description">Discover how different levels of investment risk relate to your goals and time horizon.</p>
-  </div>
-
-  <div class="card">
-    <h3>What best describes your approach to investment risk?</h3>
-
-    <div class="risk-options">
-      <button class="risk-option selected" data-risk="conservative">
-        <div class="emoji">🌱</div>
-        <strong>Conservative</strong>
-        <small>I prefer more stability and lower volatility.</small>
-      </button>
-
-      <button class="risk-option" data-risk="moderate">
-        <div class="emoji">🌳</div>
-        <strong>Moderate</strong>
-        <small>I accept some fluctuations for potential growth.</small>
-      </button>
-
-      <button class="risk-option" data-risk="aggressive">
-        <div class="emoji">🚀</div>
-        <strong>Aggressive</strong>
-        <small>I can tolerate greater market fluctuations.</small>
-      </button>
-    </div>
-
-    <div class="risk-result" id="riskResult" aria-live="polite">
-      <strong>🌱 Conservative profile</strong><br>
-      You may feel more comfortable learning about options that emphasize stability and liquidity. Remember that all investments carry risks.
+    <div class="risk-heading-row">
+      <div>
+        <h1>Risk Match</h1>
+        <p class="page-description">A clearer picture of how you feel about uncertainty—and how much flexibility your financial situation may have.</p>
+      </div>
+      <div class="risk-heading-mascot" aria-hidden="true">🧭</div>
     </div>
   </div>
 
-  <div class="card" style="margin-top:18px">
-    <h3>Factors to Consider</h3>
-    <div class="stats-grid" style="margin-top:15px;margin-bottom:0">
-      <div><div class="stat-label">TIME HORIZON</div><p class="page-description">When will you need the money?</p></div>
-      <div><div class="stat-label">LIQUIDITY</div><p class="page-description">How easily can the asset be converted to cash?</p></div>
-      <div><div class="stat-label">COSTS</div><p class="page-description">What fees and expenses apply?</p></div>
+  <div class="risk-intro-strip">
+    <span>✨</span>
+    <p><strong>There is no perfect risk profile.</strong> The goal is to understand your comfort, your time horizon, and your need for access to money—not to chase the highest possible return.</p>
+  </div>
+
+  <div class="risk-assessment-layout">
+    <div class="card risk-questionnaire-card">
+      <div class="risk-questionnaire-top">
+        <div>
+          <div class="eyebrow">YOUR PERSONAL CHECK-IN</div>
+          <h3>Let's get to know your preferences</h3>
+          <p>Answer these five questions based on your current situation.</p>
+        </div>
+        <div class="risk-progress-count"><strong id="riskAnsweredCount">0</strong><span>/ 5</span></div>
+      </div>
+
+      <div class="risk-progress-track" aria-label="Assessment progress">
+        <span id="riskProgressFill"></span>
+      </div>
+
+      <form id="riskAssessmentForm">
+        <fieldset class="risk-question" data-risk-question="1">
+          <legend><span>01</span><div><strong>When might you need the money?</strong><small>Think about the goal this money is meant to support.</small></div></legend>
+          <label class="risk-answer"><input type="radio" name="riskHorizon" value="1" required><span class="risk-answer-copy"><strong>Within the next 12 months</strong><small>I may need it quite soon.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskHorizon" value="2"><span class="risk-answer-copy"><strong>In 1–3 years</strong><small>I have a medium-term goal.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskHorizon" value="3"><span class="risk-answer-copy"><strong>In 3–5 years</strong><small>The goal is further away.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskHorizon" value="4"><span class="risk-answer-copy"><strong>More than 5 years</strong><small>I do not expect to need it soon.</small></span><span class="risk-answer-check">✓</span></label>
+        </fieldset>
+
+        <fieldset class="risk-question" data-risk-question="2">
+          <legend><span>02</span><div><strong>How important is quick access to this money?</strong><small>Consider unexpected expenses and upcoming commitments.</small></div></legend>
+          <label class="risk-answer"><input type="radio" name="riskLiquidity" value="1" required><span class="risk-answer-copy"><strong>Very important</strong><small>I may need to use it at any time.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskLiquidity" value="2"><span class="risk-answer-copy"><strong>Somewhat important</strong><small>I might need part of it within a year.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskLiquidity" value="3"><span class="risk-answer-copy"><strong>Not very important</strong><small>I can leave it untouched for 1–3 years.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskLiquidity" value="4"><span class="risk-answer-copy"><strong>Flexible</strong><small>My near-term needs are covered separately.</small></span><span class="risk-answer-check">✓</span></label>
+        </fieldset>
+
+        <fieldset class="risk-question" data-risk-question="3">
+          <legend><span>03</span><div><strong>How would you describe your financial safety net?</strong><small>This is about your emergency savings and planned expenses.</small></div></legend>
+          <label class="risk-answer"><input type="radio" name="riskReserve" value="1" required><span class="risk-answer-copy"><strong>I'm still building one</strong><small>I do not yet have a separate emergency reserve.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskReserve" value="2"><span class="risk-answer-copy"><strong>I have started saving</strong><small>Some reserve exists, but it is still growing.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskReserve" value="3"><span class="risk-answer-copy"><strong>Most needs are planned</strong><small>I have a reserve and keep working on it.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskReserve" value="4"><span class="risk-answer-copy"><strong>My safety net is separate</strong><small>Emergency savings and upcoming obligations are accounted for.</small></span><span class="risk-answer-check">✓</span></label>
+        </fieldset>
+
+        <fieldset class="risk-question" data-risk-question="4">
+          <legend><span>04</span><div><strong>Imagine the value of an investment temporarily falls. How might you feel?</strong><small>There is no right or wrong answer. Choose what feels honest.</small></div></legend>
+          <label class="risk-answer"><input type="radio" name="riskReaction" value="1" required><span class="risk-answer-copy"><strong>Very uncomfortable</strong><small>I would find even a small drop stressful.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskReaction" value="2"><span class="risk-answer-copy"><strong>Uncomfortable</strong><small>I would worry and want to check it often.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskReaction" value="3"><span class="risk-answer-copy"><strong>Concerned, but patient</strong><small>I could take time to understand what happened.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskReaction" value="4"><span class="risk-answer-copy"><strong>Fairly comfortable</strong><small>I understand that values can fluctuate and outcomes are uncertain.</small></span><span class="risk-answer-check">✓</span></label>
+        </fieldset>
+
+        <fieldset class="risk-question" data-risk-question="5">
+          <legend><span>05</span><div><strong>Which statement best describes your comfort with uncertainty?</strong><small>Think about how you would feel over a longer period.</small></div></legend>
+          <label class="risk-answer"><input type="radio" name="riskComfort" value="1" required><span class="risk-answer-copy"><strong>I prefer predictability</strong><small>I value stability and knowing when funds are available.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskComfort" value="2"><span class="risk-answer-copy"><strong>I can accept a little uncertainty</strong><small>As long as I understand the possible downsides.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskComfort" value="3"><span class="risk-answer-copy"><strong>I can accept some uncertainty</strong><small>I can be patient when outcomes vary over time.</small></span><span class="risk-answer-check">✓</span></label>
+          <label class="risk-answer"><input type="radio" name="riskComfort" value="4"><span class="risk-answer-copy"><strong>I am comfortable with more uncertainty</strong><small>I understand that greater uncertainty can also mean greater losses.</small></span><span class="risk-answer-check">✓</span></label>
+        </fieldset>
+
+        <div class="risk-form-actions">
+          <p>All five questions are required to create your learning snapshot.</p>
+          <button type="submit" class="btn btn-green" id="riskSubmitButton">See My Risk Snapshot →</button>
+        </div>
+      </form>
+
+      <div class="risk-result-panel" id="riskAssessmentResult" aria-live="polite" hidden>
+        <div class="risk-result-header">
+          <div>
+            <div class="eyebrow">YOUR LEARNING SNAPSHOT</div>
+            <h3 id="riskProfileTitle">Your profile</h3>
+            <p id="riskProfileSummary"></p>
+          </div>
+          <div class="risk-result-mascot">🪴</div>
+        </div>
+
+        <div class="risk-score-grid">
+          <div class="risk-score-card">
+            <span>RISK TOLERANCE</span>
+            <strong id="riskToleranceLabel">—</strong>
+            <small id="riskToleranceDescription"></small>
+            <div class="risk-score-track"><span id="riskToleranceBar"></span></div>
+          </div>
+          <div class="risk-score-card">
+            <span>RISK CAPACITY</span>
+            <strong id="riskCapacityLabel">—</strong>
+            <small id="riskCapacityDescription"></small>
+            <div class="risk-score-track"><span id="riskCapacityBar"></span></div>
+          </div>
+        </div>
+
+        <div class="risk-insight-box">
+          <strong>🧭 What this means</strong>
+          <p id="riskInsightText"></p>
+        </div>
+        <div class="risk-checklist-box">
+          <strong>Before comparing any financial product, review:</strong>
+          <ul id="riskReviewList"></ul>
+        </div>
+        <p class="risk-disclaimer">This is a simplified educational self-assessment, not a regulated suitability test, personal financial advice, or a recommendation to buy or sell any product. Your circumstances and product terms require separate review.</p>
+        <div class="risk-result-actions">
+          <button type="button" class="btn btn-light" id="riskRetakeButton">↻ Retake assessment</button>
+        </div>
+      </div>
     </div>
+
+    <aside class="risk-side-column">
+      <div class="card risk-explainer-card">
+        <div class="risk-side-icon">🧠</div>
+        <div class="eyebrow">01 · RISK TOLERANCE</div>
+        <h3>How do you feel about uncertainty?</h3>
+        <p>This is your emotional comfort with changes in value. Two people with similar finances may feel very differently about market fluctuations.</p>
+      </div>
+      <div class="card risk-explainer-card">
+        <div class="risk-side-icon">🛟</div>
+        <div class="eyebrow">02 · RISK CAPACITY</div>
+        <h3>How much flexibility do you have?</h3>
+        <p>This considers time horizon, access to money, emergency savings, and upcoming commitments. Being comfortable with risk does not automatically mean you can afford it.</p>
+      </div>
+      <div class="card risk-side-note">
+        <span>💡</span>
+        <div>
+          <strong>Remember</strong>
+          <p>A long time horizon does not remove risk. A stable financial foundation does not guarantee returns. Always understand liquidity, fees, and the possibility of loss.</p>
+        </div>
+      </div>
+    </aside>
   </div>
 </section>
 
