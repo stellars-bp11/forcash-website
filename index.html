@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#239B62">
-<meta name="description" content="FORECAST helps you understand your financial health, prepare for investing, and grow your money with direction.">
-<title>FORECAST — Invest with Direction</title>
+<meta name="description" content="FORCASH helps you understand your financial health, prepare for investing, and grow your money with direction.">
+<title>FORCASH — Invest with Direction</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
   <a class="logo" href="#" data-go="overview">
     <div class="logo-icon">F</div>
     <div>
-      <div class="logo-name">FORECAST</div>
+      <div class="logo-name">FORCASH</div>
       <div class="logo-sub">YOUR FINANCIAL COMPASS</div>
     </div>
   </a>
@@ -80,7 +80,7 @@
     <div class="profile-avatar">🧑🏻</div>
     <div>
       <div class="profile-name">Welcome back!</div>
-      <div class="profile-type">FORECAST Basic Member</div>
+      <div class="profile-type">FORCASH Basic Member</div>
     </div>
   </div>
 </header>
@@ -411,7 +411,7 @@
 
   <div class="card">
     <h3>💡 Remember</h3>
-    <p class="page-description">FORECAST helps you understand your financial capacity. A readiness indicator is not an investment recommendation or a guarantee that an investment is suitable for you.</p>
+    <p class="page-description">FORCASH helps you understand your financial capacity. A readiness indicator is not an investment recommendation or a guarantee that an investment is suitable for you.</p>
   </div>
 </section>
 
@@ -462,81 +462,199 @@
   </div>
 </section>
 
-<!-- COMPANY ANALYSIS -->
+<!-- COMPANY LAB -->
 <section class="view" id="view-company">
-  <div class="page-heading">
-    <div class="eyebrow">📊 UNDERSTAND THE BUSINESS</div>
-    <h1>Company Lab</h1>
-    <p class="page-description">Understand company performance and financial health without getting lost in accounting terms.</p>
+  <div class="page-heading company-lab-heading">
+    <div class="eyebrow">📈 IDX MARKET INTELLIGENCE</div>
+    <div class="company-heading-row">
+      <div>
+        <h1>Company Lab</h1>
+        <p class="page-description">Explore Indonesian listed companies with live market widgets, interactive charts, and reported financial data.</p>
+      </div>
+      <span class="market-live-badge"><span class="live-dot"></span> MARKET DATA</span>
+    </div>
   </div>
 
-  <div class="card">
+  <div class="company-market-strip card">
+    <div class="company-section-kicker">
+      <strong>IDX MARKET WATCH</strong>
+      <a href="https://www.tradingview.com/markets/stocks-indonesia/" target="_blank" rel="noopener noreferrer">Explore market ↗</a>
+    </div>
+    <div id="companyTickerTape" class="company-ticker-tape">
+      <div class="company-widget-loading">Loading Indonesian market watchlist…</div>
+    </div>
+  </div>
+
+  <div class="company-toolbar card">
+    <div class="company-toolbar-main">
+      <div class="company-search-copy">
+        <span class="company-search-icon">⌕</span>
+        <div>
+          <strong>Find a company</strong>
+          <small>Search by ticker or company name</small>
+        </div>
+      </div>
+      <form id="companySearchForm" class="company-search-form">
+        <input id="companySearchInput" list="companySearchOptions" value="BBCA — Bank Central Asia" autocomplete="off" aria-label="Search Indonesian listed company">
+        <datalist id="companySearchOptions">
+          <option value="BBCA — Bank Central Asia"></option>
+          <option value="BBRI — Bank Rakyat Indonesia"></option>
+          <option value="BMRI — Bank Mandiri"></option>
+          <option value="BBNI — Bank Negara Indonesia"></option>
+          <option value="TLKM — Telkom Indonesia"></option>
+          <option value="ASII — Astra International"></option>
+          <option value="ICBP — Indofood CBP"></option>
+        </datalist>
+        <button class="btn btn-green" type="submit">View stock ↗</button>
+      </form>
+    </div>
+    <div class="company-quick-picks" aria-label="Popular IDX stocks">
+      <span>Popular:</span>
+      <button type="button" class="company-chip active" data-company-symbol="BBCA">BBCA</button>
+      <button type="button" class="company-chip" data-company-symbol="BBRI">BBRI</button>
+      <button type="button" class="company-chip" data-company-symbol="BMRI">BMRI</button>
+      <button type="button" class="company-chip" data-company-symbol="BBNI">BBNI</button>
+      <button type="button" class="company-chip" data-company-symbol="TLKM">TLKM</button>
+      <button type="button" class="company-chip" data-company-symbol="ASII">ASII</button>
+      <button type="button" class="company-chip" data-company-symbol="ICBP">ICBP</button>
+    </div>
+  </div>
+
+  <div class="company-selected-heading">
+    <div>
+      <span class="company-exchange-label">INDONESIA STOCK EXCHANGE · IDX</span>
+      <h2 id="companySelectedName">PT Bank Central Asia Tbk</h2>
+      <p id="companySelectedTicker">IDX:BBCA · BBCA</p>
+    </div>
+    <a id="companyTradingViewLink" class="btn btn-light" href="https://www.tradingview.com/symbols/IDX-BBCA/" target="_blank" rel="noopener noreferrer">Open on TradingView ↗</a>
+  </div>
+
+  <div class="card company-quote-card">
     <div class="card-title">
-      <h3>🏢 Company Comparison</h3>
-      <span>Illustrative sample data</span>
+      <h3>Market Snapshot</h3>
+      <span>Quote & key statistics · TradingView</span>
     </div>
-
-    <div class="comparison">
-      <div class="company-card">
-        <h3>Company A</h3>
-        <small>Illustrative profile</small>
-      </div>
-      <div class="company-card">
-        <h3>Company B</h3>
-        <small>Illustrative profile</small>
-      </div>
+    <div id="companyQuoteWidget" class="company-quote-widget">
+      <div class="company-widget-loading">Loading quote…</div>
     </div>
-
-    <div class="metric-row"><strong>Revenue Growth</strong><span>8.4% / 6.1%</span></div>
-    <div class="metric-row"><strong>Net Profit Margin</strong><span>24% / 19%</span></div>
-    <div class="metric-row"><strong>Current Ratio</strong><span>1.8 / 1.5</span></div>
-    <div class="metric-row"><strong>Debt to Equity Ratio</strong><span>0.7 / 1.0</span></div>
-
-    <p class="page-description">All figures above are fictional demonstration values, not actual financial statements or current market data.</p>
   </div>
 
-  <div class="content-grid" style="margin-top:18px">
+  <div class="card company-chart-card">
+    <div class="card-title company-chart-title">
+      <div>
+        <h3>📊 Price Chart</h3>
+        <span>Interactive candlestick chart · Change timeframe, indicators and chart style inside the chart</span>
+      </div>
+      <span class="company-chart-market">IDX · IDR</span>
+    </div>
+    <div id="companyChartWidget" class="company-chart-widget">
+      <div class="company-widget-loading">Loading interactive chart…</div>
+    </div>
+    <div class="company-chart-footnote">Chart, historical prices and technical indicators are supplied by TradingView. Market-data availability and delay depend on the exchange and data package.</div>
+  </div>
+
+  <div class="company-fundamental-grid">
+    <div class="card company-profile-card">
+      <div class="card-title">
+        <h3>🏢 Company Profile</h3>
+        <span>Business overview</span>
+      </div>
+      <div id="companyProfileWidget" class="company-profile-widget">
+        <div class="company-widget-loading">Loading company profile…</div>
+      </div>
+    </div>
+    <div class="card company-financial-card">
+      <div class="card-title">
+        <h3>📚 Financial Performance</h3>
+        <span>Reported financial statements</span>
+      </div>
+      <div id="companyFinancialWidget" class="company-financial-widget">
+        <div class="company-widget-loading">Loading financial data…</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card company-comparison-card">
+    <div class="company-comparison-heading">
+      <div>
+        <div class="eyebrow">SIDE-BY-SIDE RESEARCH</div>
+        <h3>⚖️ Compare Companies</h3>
+        <p class="page-description">Compare market quotes and reported fundamentals of two IDX-listed companies.</p>
+      </div>
+      <button type="button" class="btn btn-green" id="runCompanyComparison">Compare companies ↗</button>
+    </div>
+    <div class="company-compare-selectors">
+      <label>
+        <span>Company A</span>
+        <select id="compareCompanyA" aria-label="First company to compare">
+          <option value="BBCA" selected>BBCA · Bank Central Asia</option>
+          <option value="BBRI">BBRI · Bank Rakyat Indonesia</option>
+          <option value="BMRI">BMRI · Bank Mandiri</option>
+          <option value="BBNI">BBNI · Bank Negara Indonesia</option>
+          <option value="TLKM">TLKM · Telkom Indonesia</option>
+          <option value="ASII">ASII · Astra International</option>
+          <option value="ICBP">ICBP · Indofood CBP</option>
+        </select>
+      </label>
+      <div class="company-compare-versus">VS</div>
+      <label>
+        <span>Company B</span>
+        <select id="compareCompanyB" aria-label="Second company to compare">
+          <option value="BBCA">BBCA · Bank Central Asia</option>
+          <option value="BBRI" selected>BBRI · Bank Rakyat Indonesia</option>
+          <option value="BMRI">BMRI · Bank Mandiri</option>
+          <option value="BBNI">BBNI · Bank Negara Indonesia</option>
+          <option value="TLKM">TLKM · Telkom Indonesia</option>
+          <option value="ASII">ASII · Astra International</option>
+          <option value="ICBP">ICBP · Indofood CBP</option>
+        </select>
+      </label>
+    </div>
+    <div class="company-compare-grid">
+      <div class="company-compare-panel">
+        <div class="company-compare-panel-title" id="compareTitleA">BBCA · Bank Central Asia</div>
+        <div id="companyCompareQuoteA" class="company-compare-widget"></div>
+        <div id="companyCompareFinancialA" class="company-compare-financial"></div>
+      </div>
+      <div class="company-compare-panel">
+        <div class="company-compare-panel-title" id="compareTitleB">BBRI · Bank Rakyat Indonesia</div>
+        <div id="companyCompareQuoteB" class="company-compare-widget"></div>
+        <div id="companyCompareFinancialB" class="company-compare-financial"></div>
+      </div>
+    </div>
+    <p class="company-chart-footnote">Comparison widgets show source-reported values. Compare companies within similar industries where possible, and check reporting periods and accounting definitions before drawing conclusions.</p>
+  </div>
+
+  <div class="company-learning-grid">
     <div class="card">
-      <div class="card-title"><h3>🤖 AI Financial Translator</h3></div>
+      <div class="card-title"><h3>🤖 AI Financial Translator</h3><span>Learning corner</span></div>
       <div class="translator">
         <strong>Accounting language:</strong>
         <p>Revenue increased, but net income decreased.</p>
       </div>
       <div class="translator" style="background:var(--green-light)">
         <strong>In everyday language:</strong>
-        <p>The company earned more money from sales, but its final profit became smaller. Its costs may have increased faster than its revenue.</p>
+        <p>The company earned more from sales, but its final profit became smaller. Costs or other expenses may have increased faster than revenue.</p>
       </div>
+      <p class="company-chart-footnote">This is a general educational example, not an AI-generated conclusion about the selected company.</p>
     </div>
-
     <div class="card">
-      <div class="card-title"><h3>🚨 Risk Alert</h3></div>
-
-      <div class="alert-item danger">
-        <span>📉</span>
-        <div>
-          <strong>Declining Net Income</strong>
-          <p>A decline in net income may indicate pressure on profitability.</p>
-        </div>
-      </div>
-
-      <div class="alert-item">
-        <span>💳</span>
-        <div>
-          <strong>Increasing Debt</strong>
-          <p>Higher debt may increase financial obligations and risk.</p>
-        </div>
-      </div>
-
-      <p class="page-description">Alerts are educational indicators. They do not determine whether a company is good or bad.</p>
+      <div class="card-title"><h3>🚨 Financial Health Checklist</h3><span>What to review</span></div>
+      <div class="company-risk-line"><span>📉</span><div><strong>Profitability</strong><small>Review revenue, operating profit and net income trends.</small></div></div>
+      <div class="company-risk-line"><span>💧</span><div><strong>Liquidity</strong><small>Check whether short-term assets can cover short-term obligations.</small></div></div>
+      <div class="company-risk-line"><span>🏦</span><div><strong>Leverage</strong><small>Understand debt levels and the company's ability to service them.</small></div></div>
+      <div class="company-risk-line"><span>💸</span><div><strong>Cash flow</strong><small>Compare operating cash flow with reported profit.</small></div></div>
+      <p class="company-chart-footnote">These are review prompts, not live risk alerts or a judgement that a stock is good or bad.</p>
     </div>
   </div>
 
-  <div class="card">
-    <h3>📚 Financial Performance</h3>
-    <div class="metric-row"><strong>Revenue</strong><span>Company sales and operating income</span></div>
-    <div class="metric-row"><strong>Net Income</strong><span>Profit after expenses and taxes</span></div>
-    <div class="metric-row"><strong>Operating Profit</strong><span>Profit from core business activities</span></div>
-    <div class="metric-row"><strong>ROE / ROA</strong><span>Returns generated from equity and assets</span></div>
+  <div class="company-data-disclosure">
+    <strong>Data & research note</strong>
+    <p>Market quotes, price charts, company profiles and financial widgets are embedded from TradingView. TradingView coverage, update frequency and exchange delays may vary. Financial statement figures are source-reported and may be revised. FORCASH is an educational research interface—not a broker, exchange, or personalized investment adviser. Always verify important information against the issuer's official disclosures and the Indonesia Stock Exchange.</p>
+    <div>
+      <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView ↗</a>
+      <a href="https://www.idx.co.id/" target="_blank" rel="noopener noreferrer">Indonesia Stock Exchange ↗</a>
+    </div>
   </div>
 </section>
 
@@ -552,7 +670,7 @@
 
     <div class="price-card">
       <div class="eyebrow">STARTER</div>
-      <h2>FORECAST Basic</h2>
+      <h2>FORCASH Basic</h2>
       <div class="price">Free</div>
       <p class="page-description">Understand your financial fundamentals.</p>
       <ul>
@@ -566,7 +684,7 @@
 
     <div class="price-card featured">
       <div class="eyebrow">✨ LEVEL UP</div>
-      <h2>FORECAST Plus</h2>
+      <h2>FORCASH Plus</h2>
       <div class="price">Rp19.900<small>/month</small></div>
       <p class="page-description">Explore more detailed financial insights.</p>
       <ul>
@@ -583,9 +701,9 @@
 </section>
 
 <footer class="footer">
-  <strong>FORECAST</strong> — Don't Just Invest. Invest with Direction.<br>
+  <strong>FORCASH</strong> — Don't Just Invest. Invest with Direction.<br>
   Financial education and planning demonstration. Not personalized investment advice.<br>
-  © 2026 FORECAST. All rights reserved.
+  © 2026 FORCASH. All rights reserved.
 </footer>
 
 </main>
