@@ -158,35 +158,127 @@ goalForm.addEventListener("submit", function(event) {
   goalForm.reset();
 });
 
-// RISK MATCH
-const riskOptions = document.querySelectorAll("[data-risk]");
-const riskResult = document.getElementById("riskResult");
+// RISK MATCH 2.0 — EDUCATIONAL SELF-ASSESSMENT
+const riskAssessmentForm = document.getElementById("riskAssessmentForm");
 
-const riskDescriptions = {
-  conservative: {
-    title: "🌱 Conservative profile",
-    text: "You may feel more comfortable learning about options that emphasize stability and liquidity. Remember that all investments carry risks."
-  },
-  moderate: {
-    title: "🌳 Moderate profile",
-    text: "You may be comfortable exploring a balance between stability and potential growth. Consider how market fluctuations fit your goals and time horizon."
-  },
-  aggressive: {
-    title: "🚀 Aggressive profile",
-    text: "You may be more comfortable with significant market fluctuations in pursuit of long-term growth. Understand that larger potential returns can also involve larger losses."
+if (riskAssessmentForm) {
+  const riskQuestionGroups = ["riskHorizon", "riskLiquidity", "riskReserve", "riskReaction", "riskComfort"];
+  const riskResultPanel = document.getElementById("riskAssessmentResult");
+  const riskAnsweredCount = document.getElementById("riskAnsweredCount");
+  const riskProgressFill = document.getElementById("riskProgressFill");
+
+  function getRiskAnswer(groupName) {
+    const selected = riskAssessmentForm.querySelector('input[name="' + groupName + '"]:checked');
+    return selected ? Number(selected.value) : null;
   }
-};
 
-riskOptions.forEach(button => {
-  button.addEventListener("click", () => {
-    riskOptions.forEach(option => option.classList.remove("selected"));
-    button.classList.add("selected");
+  function updateRiskProgress() {
+    const answered = riskQuestionGroups.filter(getRiskAnswer).length;
+    riskAnsweredCount.textContent = answered;
+    riskProgressFill.style.width = (answered / riskQuestionGroups.length * 100) + "%";
+  }
 
-    const result = riskDescriptions[button.dataset.risk];
-    riskResult.innerHTML =
-      "<strong>" + result.title + "</strong><br>" + result.text;
+  function classifyRiskScore(score) {
+    if (score < 1.76) return "Lower";
+    if (score < 2.51) return "Cautious";
+    if (score < 3.26) return "Balanced";
+    return "Higher";
+  }
+
+  function writeRiskResult(id, text) {
+    const target = document.getElementById(id);
+    if (target) target.textContent = text;
+  }
+
+  riskAssessmentForm.addEventListener("change", updateRiskProgress);
+
+  riskAssessmentForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (!riskAssessmentForm.reportValidity()) return;
+
+    const horizon = getRiskAnswer("riskHorizon");
+    const liquidity = getRiskAnswer("riskLiquidity");
+    const reserve = getRiskAnswer("riskReserve");
+    const reaction = getRiskAnswer("riskReaction");
+    const comfort = getRiskAnswer("riskComfort");
+
+    const capacity = (horizon + liquidity + reserve) / 3;
+    const tolerance = (reaction + comfort) / 2;
+    const capacityLabel = classifyRiskScore(capacity);
+    const toleranceLabel = classifyRiskScore(tolerance);
+
+    let profileTitle;
+    let profileSummary;
+    let insight;
+
+    if (capacity <= 2.25 && tolerance >= 2.75) {
+      profileTitle = "Comfort and capacity are different";
+      profileSummary = "You appear relatively comfortable with uncertainty, while your current financial flexibility may be more limited.";
+      insight = "Your willingness to accept fluctuations appears higher than your current time horizon, liquidity needs, or safety-net flexibility. Emotional comfort alone does not mean money can be tied up or exposed to loss. Prioritize understanding upcoming expenses and the role of accessible savings.";
+    } else if (capacity >= 2.75 && tolerance <= 2.25) {
+      profileTitle = "A cautious approach may feel more natural";
+      profileSummary = "You report having some financial flexibility, but you prefer more predictability.";
+      insight = "Having time and a separate safety net does not mean you must feel comfortable with fluctuations. Your emotional comfort matters too. Learn how different products behave during difficult periods before comparing them.";
+    } else if (capacity <= 2.25 && tolerance <= 2.25) {
+      profileTitle = "Building a steady foundation";
+      profileSummary = "Your answers point to a preference for predictability and a need to keep financial flexibility in focus.";
+      insight = "Your answers suggest that liquidity, upcoming commitments, and a separate safety net are especially important considerations. It may help to focus on understanding your current finances and learning about risk before making any investment decision.";
+    } else if (capacity >= 2.75 && tolerance >= 2.75) {
+      profileTitle = "Comfortable exploring uncertainty";
+      profileSummary = "You report greater flexibility and more comfort with fluctuations, while uncertainty and potential loss still matter.";
+      insight = "Your answers indicate greater reported flexibility and comfort with uncertainty. This does not remove market risk or guarantee that a product is suitable. Check the time horizon, liquidity limits, fees, and possible loss for every product you study.";
+    } else {
+      profileTitle = "A balanced learning profile";
+      profileSummary = "Your answers show a mix of flexibility and caution. More context about each goal can help you understand the trade-offs.";
+      insight = "Your answers sit between greater caution and comfort with uncertainty. Your profile can differ across goals: money needed soon may have different constraints from money set aside for a distant goal. Review each goal separately.";
+    }
+
+    writeRiskResult("riskProfileTitle", profileTitle);
+    writeRiskResult("riskProfileSummary", profileSummary);
+    writeRiskResult("riskToleranceLabel", toleranceLabel + " comfort");
+    writeRiskResult("riskCapacityLabel", capacityLabel + " flexibility");
+    writeRiskResult(
+      "riskToleranceDescription",
+      "Based on your answers about reactions to fluctuations and uncertainty."
+    );
+    writeRiskResult(
+      "riskCapacityDescription",
+      "Based on your time horizon, liquidity needs, and safety-net answers."
+    );
+    writeRiskResult("riskInsightText", insight);
+
+    document.getElementById("riskToleranceBar").style.width = (tolerance / 4 * 100) + "%";
+    document.getElementById("riskCapacityBar").style.width = (capacity / 4 * 100) + "%";
+
+    const reviewItems = [
+      "Time horizon: when the money may be needed.",
+      "Liquidity: withdrawal rules and possible waiting periods.",
+      "Costs: management fees, transaction fees, and other charges.",
+      "Risk: what could cause a loss and how large it could be.",
+      "Issuer and provider: verify licensing and official product documents."
+    ];
+    const reviewList = document.getElementById("riskReviewList");
+    reviewList.replaceChildren();
+    reviewItems.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      reviewList.appendChild(li);
+    });
+
+    riskResultPanel.hidden = false;
+    riskResultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-});
+
+  document.getElementById("riskRetakeButton").addEventListener("click", () => {
+    riskAssessmentForm.reset();
+    riskResultPanel.hidden = true;
+    updateRiskProgress();
+    riskAssessmentForm.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  updateRiskProgress();
+}
 
 // DYNAMIC DATE
 document.getElementById("breadcrumb").textContent =
