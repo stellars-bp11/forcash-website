@@ -4,12 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#239B62">
+<meta name="theme-color" content="#F5F3EB">
 <meta name="description" content="FORCASH helps you understand your financial health, prepare for investing, and grow your money with direction.">
-<title>FORCASH — Invest with Direction</title>
+<title>FORCASH — Money, made clear</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
 </head>
@@ -24,7 +24,7 @@
     <div class="logo-icon">F</div>
     <div>
       <div class="logo-name">FORCASH</div>
-      <div class="logo-sub">YOUR FINANCIAL COMPASS</div>
+      <div class="logo-sub">MONEY, MADE CLEAR</div>
     </div>
   </a>
 
@@ -32,7 +32,16 @@
 
   <nav class="nav-list">
     <button class="nav-btn active" data-view="overview">
-      <span class="nav-icon">🏡</span><span>Overview</span>
+      <span class="nav-icon">⌂</span><span>Overview</span>
+    </button>
+    <button class="nav-btn" data-view="transactions">
+      <span class="nav-icon">↕</span><span>Transactions</span>
+    </button>
+    <button class="nav-btn" data-view="planning">
+      <span class="nav-icon">◷</span><span>Budget & Forecast</span>
+    </button>
+    <button class="nav-btn" data-view="insights">
+      <span class="nav-icon">▥</span><span>Insights & Reports</span>
     </button>
     <button class="nav-btn" data-view="checkup">
       <span class="nav-icon">💚</span><span>Financial Checkup</span>
@@ -65,8 +74,8 @@
       <strong>Little steps, big goals!</strong>
       <p>Learn about your money one step at a time.</p>
     </div>
-    <button class="nav-btn" data-view="checkup">
-      <span class="nav-icon">⚙️</span><span>My Finance</span>
+    <button class="nav-btn" data-view="settings">
+      <span class="nav-icon">⚙</span><span>Settings & Data</span>
     </button>
   </div>
 </aside>
@@ -91,9 +100,9 @@
   <div class="hero">
     <div class="hero-copy">
       <span class="hero-tag">✨ YOUR FINANCIAL JOURNEY STARTS HERE</span>
-      <h1>Make every rupiah move with purpose.</h1>
-      <p>Understand your money, prepare for your goals, and build your financial future with direction.</p>
-      <button class="btn btn-yellow" data-go="checkup">Start Financial Checkup →</button>
+      <h1>Know your money. Plan with confidence.</h1>
+      <p>A calmer way to track your spending, understand your cash flow, and make your next financial move with clarity.</p>
+      <button class="btn btn-yellow" data-go="transactions">Add your first transaction →</button>
     </div>
     <div class="hero-illustration" aria-label="Friendly coin mascot">🪙</div>
   </div>
@@ -103,8 +112,8 @@
       <div class="stat-icon icon-green">💰</div>
       <div>
         <div class="stat-label">Monthly Income</div>
-        <div class="stat-number">Rp5.500.000</div>
-        <div class="stat-note">Your income overview</div>
+        <div class="stat-number" id="dashboardIncomeValue">Rp0</div>
+        <div class="stat-note">Income recorded this month</div>
       </div>
     </div>
 
@@ -112,8 +121,8 @@
       <div class="stat-icon icon-yellow">🛍️</div>
       <div>
         <div class="stat-label">Monthly Expenses</div>
-        <div class="stat-number">Rp3.000.000</div>
-        <div class="stat-note">Keep tracking!</div>
+        <div class="stat-number" id="dashboardExpenseValue">Rp0</div>
+        <div class="stat-note">Expenses recorded this month</div>
       </div>
     </div>
 
@@ -121,8 +130,8 @@
       <div class="stat-icon icon-red">🏦</div>
       <div>
         <div class="stat-label">Emergency Fund</div>
-        <div class="stat-number">Rp7.000.000</div>
-        <div class="stat-note">Your safety cushion</div>
+        <div class="stat-number" id="dashboardEmergencyValue">Not set</div>
+        <div class="stat-note">From your financial checkup</div>
       </div>
     </div>
   </div>
@@ -135,39 +144,22 @@
         <span>Demo result</span>
       </div>
       <div class="readiness-layout">
-        <div class="donut">
+        <div class="donut" id="dashboardHealthDonut" style="background:conic-gradient(var(--green) 0 0%, #EAF0E9 0 100%)">
           <div class="donut-inner">
-            <div>
-              <strong>78</strong>
-              <small>/ 100</small>
-            </div>
+            <div><strong id="dashboardHealthScore">—</strong><small>/ 100</small></div>
           </div>
         </div>
         <div class="readiness-copy">
-          <h2>Great progress!</h2>
-          <p>Your financial habits are developing well. Keep building your safety net.</p>
+          <h2 id="dashboardHealthTitle">Your snapshot starts here</h2>
+          <p id="dashboardHealthText">Complete a Financial Checkup to calculate your learning score.</p>
           <button class="btn btn-light" data-go="checkup" style="margin-top:12px">View details →</button>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">
-        <h3>📈 Monthly Budget</h3>
-        <span>This month</span>
-      </div>
-
-      <div class="budget-row">
-        <span>Essential expenses</span><strong>Rp2.500.000</strong>
-      </div>
-      <div class="progress-line"><span style="width:60%"></span></div>
-      <div class="budget-caption"><span>60% of income</span><span>Rp5.500.000 income</span></div>
-
-      <div class="budget-row">
-        <span>Commitments</span><strong>Rp500.000</strong>
-      </div>
-      <div class="progress-line"><span style="width:30%;background:var(--yellow)"></span></div>
-      <div class="budget-caption"><span>Remaining allocation</span><span>Rp2.500.000</span></div>
+      <div class="card-title"><h3>Monthly plan</h3><span id="dashboardBudgetCaption">Your plan</span></div>
+      <div id="dashboardBudgetSummary"><div class="empty-state compact-empty"><span>◷</span><strong>No budget set yet</strong><p>Create a monthly plan to see how much is allocated and how much remains.</p><button class="btn btn-light" data-go="planning">Set a budget →</button></div></div>
     </div>
 
   </div>
@@ -202,31 +194,91 @@
         <span>Sample data</span>
       </div>
 
-      <div class="activity">
-        <div class="activity-icon">💵</div>
-        <div class="activity-info">
-          <strong>Monthly Income</strong><small>Salary / Allowance</small>
-        </div>
-        <div class="activity-amount green-text">+Rp5.5M</div>
-      </div>
-
-      <div class="activity">
-        <div class="activity-icon">🛒</div>
-        <div class="activity-info">
-          <strong>Daily Expenses</strong><small>Personal needs</small>
-        </div>
-        <div class="activity-amount">-Rp1.2M</div>
-      </div>
-
-      <div class="activity">
-        <div class="activity-icon">🏦</div>
-        <div class="activity-info">
-          <strong>Monthly Savings</strong><small>Personal savings</small>
-        </div>
-        <div class="activity-amount green-text">+Rp1M</div>
-      </div>
+<div id="overviewRecentActivity"><div class="empty-state compact-empty"><span>↕</span><strong>No transactions yet</strong><p>Your latest income and expenses will appear here.</p><button class="btn btn-light" data-go="transactions">Add a transaction →</button></div></div>
     </div>
 
+  </div>
+</section>
+
+
+<!-- TRANSACTIONS -->
+<section class="view" id="view-transactions">
+  <div class="page-heading"><div class="eyebrow">YOUR MONEY, IN MOTION</div><h1>Transactions</h1><p class="page-description">Record what comes in and what goes out. Your entries update the dashboard, budget and monthly insights.</p></div>
+  <div class="transaction-summary-grid">
+    <div class="card mini-summary-card"><span>INCOME THIS MONTH</span><strong id="transactionIncomeTotal">Rp0</strong><small>Money received</small></div>
+    <div class="card mini-summary-card"><span>EXPENSES THIS MONTH</span><strong id="transactionExpenseTotal">Rp0</strong><small>Money spent</small></div>
+    <div class="card mini-summary-card"><span>NET CASH FLOW</span><strong id="transactionNetTotal">Rp0</strong><small>Income minus expenses</small></div>
+  </div>
+  <div class="content-grid transaction-layout">
+    <div class="card"><div class="card-title"><div><div class="eyebrow">QUICK ENTRY</div><h3>Add a transaction</h3></div><span>Amounts in IDR</span></div>
+      <form id="transactionForm" class="stacked-form">
+        <div class="transaction-type-switch"><label><input type="radio" name="transactionType" value="expense" checked><span>− Expense</span></label><label><input type="radio" name="transactionType" value="income"><span>+ Income</span></label></div>
+        <label class="form-field"><span>Description</span><input id="transactionDescription" type="text" maxlength="70" placeholder="e.g. Lunch, allowance, transport" required></label>
+        <div class="form-grid">
+          <label class="form-field"><span>Amount (Rp)</span><input id="transactionAmount" type="number" min="1" step="1" placeholder="25000" required></label>
+          <label class="form-field"><span>Category</span><select id="transactionCategory"><option>Food & drinks</option><option>Transport</option><option>Bills</option><option>Education</option><option>Health</option><option>Lifestyle</option><option>Shopping</option><option>Salary / allowance</option><option>Savings</option><option>Other</option></select></label>
+        </div>
+        <label class="form-field"><span>Date</span><input id="transactionDate" type="date" required></label>
+        <button class="btn btn-green" type="submit">Save transaction →</button><p class="form-hint">Your entries are saved in this browser on this device. They are not yet synced across devices.</p>
+      </form>
+    </div>
+    <div class="card"><div class="card-title"><div><div class="eyebrow">ACTIVITY</div><h3>Transaction history</h3></div><span id="transactionCount">0 entries</span></div>
+      <div class="filter-row"><button class="filter-chip active" type="button" data-transaction-filter="all">All</button><button class="filter-chip" type="button" data-transaction-filter="income">Income</button><button class="filter-chip" type="button" data-transaction-filter="expense">Expenses</button></div>
+      <div id="transactionList" class="transaction-list"><div class="empty-state"><span>↕</span><strong>Nothing recorded yet</strong><p>Add your first transaction to start seeing your cash flow.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET & FORECAST -->
+<section class="view" id="view-planning">
+  <div class="page-heading"><div class="eyebrow">PLAN BEFORE YOU SPEND</div><h1>Budget & Forecast</h1><p class="page-description">Set a monthly spending plan, see what is still available, and understand how your current pace may affect month-end.</p></div>
+  <div class="planning-hero-grid">
+    <div class="card planning-highlight"><span>SAFE TO SPEND TODAY</span><strong id="safeToSpendValue">Set your plan</strong><p id="safeToSpendExplanation">Add a monthly income plan and category budgets to estimate a daily spending guide.</p></div>
+    <div class="card forecast-highlight"><span>PROJECTED MONTH-END EXPENSES</span><strong id="forecastExpenseValue">—</strong><p id="forecastExpenseExplanation">Your projection will appear after you record some expenses.</p></div>
+  </div>
+  <div class="content-grid planning-layout">
+    <div class="card"><div class="card-title"><div><div class="eyebrow">MONTHLY FRAMEWORK</div><h3>Set your monthly plan</h3></div><span>IDR</span></div>
+      <form id="monthlyPlanForm" class="stacked-form">
+        <label class="form-field"><span>Expected monthly income (Rp)</span><input id="planIncome" type="number" min="1" step="1" placeholder="e.g. 4680000" required></label>
+        <label class="form-field"><span>Planned savings (Rp)</span><input id="planSavings" type="number" min="0" step="1" placeholder="e.g. 1000000" required></label><button class="btn btn-green" type="submit">Save monthly plan</button>
+      </form><div class="plan-breakdown" id="planBreakdown"><p>After setting your plan, Forcash will show how much is reserved for savings and available for spending.</p></div>
+    </div>
+    <div class="card"><div class="card-title"><div><div class="eyebrow">CATEGORY LIMITS</div><h3>Build your budget</h3></div><span>Monthly</span></div>
+      <form id="categoryBudgetForm" class="stacked-form">
+        <label class="form-field"><span>Category</span><select id="budgetCategory"><option>Food & drinks</option><option>Transport</option><option>Bills</option><option>Education</option><option>Health</option><option>Lifestyle</option><option>Shopping</option><option>Other</option></select></label>
+        <label class="form-field"><span>Budget limit (Rp)</span><input id="budgetAmount" type="number" min="1" step="1" placeholder="e.g. 800000" required></label><button class="btn btn-light" type="submit">Add / update category limit</button>
+      </form><p class="form-hint">Adding the same category again updates its limit.</p>
+    </div>
+  </div>
+  <div class="card budget-list-card"><div class="card-title"><div><div class="eyebrow">PLAN VS ACTUAL</div><h3>Where your money is going</h3></div><span id="budgetMonthLabel">This month</span></div><div id="budgetAllocationList"><div class="empty-state compact-empty"><span>◷</span><strong>No category budgets yet</strong><p>Add a category limit to compare your plan with actual expenses.</p></div></div></div>
+  <div class="planning-note"><strong>How the forecast works</strong><p>The month-end estimate uses your average recorded daily expenses so far. It is a simple projection, not a guarantee; unusual purchases can change the result.</p></div>
+</section>
+
+<!-- INSIGHTS & REPORTS -->
+<section class="view" id="view-insights">
+  <div class="page-heading"><div class="eyebrow">UNDERSTAND THE PATTERN</div><h1>Insights & Reports</h1><p class="page-description">Compare this month with last month, see which categories take the largest share, and understand what changed.</p></div>
+  <div class="comparison-period-heading"><span id="insightCurrentMonth">Current month</span><span class="comparison-vs">VS</span><span id="insightPreviousMonth">Previous month</span></div>
+  <div class="insight-comparison-grid">
+    <div class="card insight-compare-card"><span>INCOME</span><div class="insight-value-row"><strong id="insightIncomeCurrent">Rp0</strong><small id="insightIncomeChange">No comparison yet</small></div><div class="compare-mini-bars"><span id="insightIncomePreviousBar"></span><span id="insightIncomeCurrentBar"></span></div><p id="insightIncomeExplanation">Record income in both months to compare.</p></div>
+    <div class="card insight-compare-card"><span>EXPENSES</span><div class="insight-value-row"><strong id="insightExpenseCurrent">Rp0</strong><small id="insightExpenseChange">No comparison yet</small></div><div class="compare-mini-bars"><span id="insightExpensePreviousBar"></span><span id="insightExpenseCurrentBar"></span></div><p id="insightExpenseExplanation">Record expenses in both months to compare.</p></div>
+    <div class="card insight-compare-card"><span>NET CASH FLOW</span><div class="insight-value-row"><strong id="insightNetCurrent">Rp0</strong><small id="insightNetChange">No comparison yet</small></div><div class="compare-mini-bars"><span id="insightNetPreviousBar"></span><span id="insightNetCurrentBar"></span></div><p id="insightNetExplanation">Net cash flow is income minus expenses.</p></div>
+  </div>
+  <div class="content-grid">
+    <div class="card"><div class="card-title"><div><div class="eyebrow">SPENDING MIX</div><h3>Expense by category</h3></div><span id="insightCategoryMonth">This month</span></div><div id="categoryBreakdown" class="category-breakdown"><div class="empty-state compact-empty"><span>▥</span><strong>No expense data yet</strong><p>Record expenses to see your spending mix.</p></div></div></div>
+    <div class="card"><div class="card-title"><div><div class="eyebrow">THE BIG PICTURE</div><h3>What changed?</h3></div></div><div id="insightNarrative" class="insight-narrative"><p>Add transactions across two months to see a useful comparison.</p></div><div class="insight-reading-guide"><strong>How to read these comparisons</strong><p>Lower expenses may mean more room in your budget, while higher income may improve cash flow. A higher number is not always better: compare the same period and look at the reason behind the change.</p></div></div>
+  </div>
+  <div class="card"><div class="card-title"><div><div class="eyebrow">MONTH-TO-MONTH</div><h3>Comparison table</h3></div><span>Actual transactions</span></div><div class="table-scroll"><table class="insight-table"><thead><tr><th>Measure</th><th id="tablePreviousMonth">Previous month</th><th id="tableCurrentMonth">Current month</th><th>Difference</th><th>What it means</th></tr></thead><tbody id="insightComparisonRows"></tbody></table></div><p class="form-hint">Only recorded transactions are included. Add entries for both periods before drawing conclusions.</p></div>
+</section>
+
+<!-- SETTINGS & DATA -->
+<section class="view" id="view-settings">
+  <div class="page-heading"><div class="eyebrow">MAKE FORCASH YOURS</div><h1>Settings & Data</h1><p class="page-description">Personalize your workspace and manage information saved in this browser.</p></div>
+  <div class="content-grid">
+    <div class="card"><div class="card-title"><div><div class="eyebrow">PROFILE</div><h3>Display preferences</h3></div></div><form id="settingsForm" class="stacked-form">
+      <label class="form-field"><span>Your display name</span><input id="displayNameInput" type="text" maxlength="35" placeholder="How should we greet you?"></label>
+      <label class="settings-toggle"><input id="reduceMotionToggle" type="checkbox"><span><strong>Reduce motion</strong><small>Use simpler transitions throughout the app.</small></span></label><button class="btn btn-green" type="submit">Save preferences</button>
+    </form></div>
+    <div class="card"><div class="card-title"><div><div class="eyebrow">YOUR DATA</div><h3>Export or clear local data</h3></div></div><p class="page-description settings-description">Transactions, budgets and preferences are stored in this browser only. Export a backup before clearing site data or switching devices.</p><div class="settings-actions"><button class="btn btn-light" id="exportDataButton" type="button">Download data backup</button><button class="btn btn-danger-soft" id="clearDataButton" type="button">Clear local data</button></div><p class="form-hint">This prototype does not yet sync personal finance entries to Firebase or another device.</p></div>
   </div>
 </section>
 
@@ -707,6 +759,18 @@
         </select>
       </label>
     </div>
+
+    <div class="comparison-guide">
+      <div class="comparison-guide-heading"><div><span class="eyebrow">A SIMPLE WAY TO READ THE NUMBERS</span><h4>What should you compare?</h4><p>Start with these four questions. They help turn financial statements into a clearer story.</p></div><span class="comparison-guide-icon">⌕</span></div>
+      <div class="comparison-guide-grid">
+        <article><span>01 · GROWTH</span><strong>Is the business growing?</strong><p>Compare revenue over the same reporting periods. Consistent growth can be useful context, but it does not automatically mean higher profit.</p></article>
+        <article><span>02 · PROFITABILITY</span><strong>Does revenue turn into profit?</strong><p>Look at operating profit, net income and margins. A margin shows how much profit remains from each rupiah of revenue.</p></article>
+        <article><span>03 · FINANCIAL STRENGTH</span><strong>Can it handle its obligations?</strong><p>Review debt, liquidity and cash flow. The right measures differ by industry, especially for banks and non-bank companies.</p></article>
+        <article><span>04 · VALUATION</span><strong>What price is the market paying?</strong><p>Ratios such as P/E compare share price with earnings. Compare peers in similar industries and check whether earnings are unusual.</p></article>
+      </div>
+      <div class="comparison-glossary"><strong>Quick glossary</strong><div><span><b>Revenue</b> — money earned from sales or services.</span><span><b>Net income</b> — profit left after expenses and taxes.</span><span><b>Profit margin</b> — the share of revenue kept as profit.</span><span><b>Operating cash flow</b> — cash generated by normal business activity.</span></div></div>
+    </div>
+    <p class="company-comparison-status" id="companyComparisonStatus" aria-live="polite">Choose two companies, then compare their source-reported quotes and financial statements below.</p>
     <div class="company-compare-grid">
       <div class="company-compare-panel">
         <div class="company-compare-panel-title" id="compareTitleA">BBCA · Bank Central Asia</div>
@@ -719,7 +783,7 @@
         <div id="companyCompareFinancialB" class="company-compare-financial"></div>
       </div>
     </div>
-    <p class="company-chart-footnote">Comparison widgets show source-reported values. Compare companies within similar industries where possible, and check reporting periods and accounting definitions before drawing conclusions.</p>
+    <p class="company-chart-footnote">Each company panel is provided by TradingView and may have its own reporting-period controls. For a fair comparison, select the same period and accounting basis. Banks, telecoms, retailers and industrial companies can require different ratios, so do not judge every industry by one rule.</p>
   </div>
 
   <div class="company-learning-grid">
