@@ -116,6 +116,16 @@ checkupForm.addEventListener("submit", function(event) {
   const donut = document.querySelector("#view-ready .donut");
   donut.style.background =
     `conic-gradient(var(--green) 0 ${score}%, #EAF0E9 ${score}% 100%)`;
+
+  const dashboardScore = document.getElementById("dashboardHealthScore");
+  const dashboardDonut = document.getElementById("dashboardHealthDonut");
+  const dashboardTitle = document.getElementById("dashboardHealthTitle");
+  const dashboardText = document.getElementById("dashboardHealthText");
+  if (dashboardScore) dashboardScore.textContent = score;
+  if (dashboardDonut) dashboardDonut.style.background = `conic-gradient(var(--green) 0 ${score}%, #EAF0E9 ${score}% 100%)`;
+  if (dashboardTitle) dashboardTitle.textContent = score >= 75 ? "A solid foundation is taking shape" : score >= 50 ? "Your habits are developing" : "One step at a time";
+  if (dashboardText) dashboardText.textContent = "Your latest educational checkup score is " + score + "/100. Review the details and keep your goals realistic.";
+  if (typeof fcRefresh === "function") fcRefresh();
 });
 
 // GOAL CREATION
@@ -604,4 +614,6 @@ fcInitPrefs();
 document.getElementById("settingsForm")?.addEventListener("submit",e=>{e.preventDefault();fcPrefs={displayName:document.getElementById("displayNameInput").value.trim(),reduceMotion:document.getElementById("reduceMotionToggle").checked};if(fcSave(FC.prefs,fcPrefs))fcInitPrefs();});
 document.getElementById("exportDataButton")?.addEventListener("click",()=>{const data={exportedAt:new Date().toISOString(),transactions:fcTx,monthlyPlan:fcPlan,categoryBudgets:fcBudgets,preferences:fcPrefs},blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="forcash-data-backup.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);});
 document.getElementById("clearDataButton")?.addEventListener("click",()=>{if(!confirm("Clear transactions, budgets and preferences from this browser? Export a backup first if you may need the data."))return;Object.values(FC).forEach(k=>localStorage.removeItem(k));fcTx=[];fcPlan={income:0,savings:0};fcBudgets=[];fcPrefs={displayName:"",reduceMotion:false};fcInitPrefs();planForm?.reset();fcRefresh();});
+document.getElementById("overviewRecentActivity")?.addEventListener("click",event=>{const button=event.target.closest("[data-go]");if(button)navigate(button.dataset.go);});
+document.getElementById("dashboardBudgetSummary")?.addEventListener("click",event=>{const button=event.target.closest("[data-go]");if(button)navigate(button.dataset.go);});
 fcRefresh();
